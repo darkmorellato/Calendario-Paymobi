@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 
     <script>
         tailwind.config = {
@@ -57,89 +58,6 @@
             }
         }
     </script>
-    <style>
-        body {
-            background-color: #f0f4f8;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(0, 71, 171, 0.1) 0px, transparent 50%);
-            background-attachment: fixed;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-feature-settings: "cv11", "ss01";
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Glassmorphism Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-        }
-
-        /* Calendar Day Styling */
-        .calendar-day {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            isolation: isolate;
-        }
-        
-        .calendar-day::after {
-            content: '';
-            position: absolute;
-            inset: 4px;
-            background: #eff6ff;
-            border-radius: 10px;
-            z-index: -1;
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 0.2s ease;
-        }
-
-        .calendar-day:hover:not(.empty):not(.selected)::after {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .calendar-day:hover:not(.empty):not(.selected) {
-            color: #0047ab;
-            transform: translateY(-1px);
-        }
-
-        /* Selected State */
-        .calendar-day.selected {
-            background: linear-gradient(135deg, #0047ab 0%, #003380 100%);
-            color: #FFFFFF !important;
-            box-shadow: 0 4px 12px rgba(0, 71, 171, 0.3);
-            transform: scale(1.05);
-            z-index: 10;
-        }
-
-        /* Input Animations */
-        .result-update {
-            animation: highlight 0.5s ease-out;
-        }
-
-        @keyframes highlight {
-            0% { background-color: rgba(59, 130, 246, 0.1); }
-            100% { background-color: transparent; }
-        }
-
-        /* Custom Scrollbar for sleekness if content overflows */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 3px;
-        }
-    </style>
 </head>
 <body class="p-4 py-8 sm:p-8">
 
@@ -221,21 +139,26 @@
                     </div>
                     <div class="flex flex-col w-full">
                         <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">Selecionado</span>
-                        <input type="text" id="purchaseDate" placeholder="--/--/----" readonly class="w-full outline-none text-gray-800 font-bold bg-transparent cursor-default text-xl font-mono tracking-tight">
+                        <input type="text" id="purchaseDate" placeholder="--/--/----" readonly class="w-full outline-none text-gray-800 font-bold bg-transparent cursor-default text-2xl font-mono tracking-tight">
                     </div>
                 </div>
             </div>
 
             <!-- Payment Date -->
             <div class="relative group">
-                <label class="block text-[11px] font-bold text-brand uppercase tracking-wider mb-2 ml-1">Data do Pagamento</label>
-                <div id="boxPayment" class="bg-white rounded-2xl p-3 pr-4 flex items-center gap-4 border border-brand/20 shadow-sm transition-all duration-300 ring-4 ring-brand/5">
-                    <div class="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center text-xl shrink-0 shadow-lg shadow-brand/20">
+                <div class="badge flex items-center gap-1">
+                    <i class="fa-solid fa-bolt"></i>
+                    Ativo
+                </div>
+                <label class="block text-[11px] font-bold text-brand uppercase tracking-wider mb-2 ml-1 label-text">Data do Pagamento</label>
+                <div id="boxPayment" class="bg-white rounded-2xl p-3 pr-4 flex items-center gap-4 border border-brand/20 shadow-sm transition-all duration-300 ring-4 ring-brand/5 ring-effect">
+                    <div class="pulse-dot"></div>
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-brand-dark text-white flex items-center justify-center text-xl shrink-0 shadow-lg shadow-brand/20 icon-wrapper">
                         <i class="fa-solid fa-calendar-check"></i>
                     </div>
-                    <div class="flex flex-col w-full">
-                        <span class="text-xs text-brand font-bold uppercase tracking-wide">1º Pagamento</span>
-                        <input type="text" id="paymentDate" placeholder="--/--/----" readonly class="w-full outline-none text-brand font-bold bg-transparent cursor-default text-xl font-mono tracking-tight">
+                    <div class="flex flex-col w-full content-wrapper">
+                        <span class="text-xs text-brand font-bold uppercase tracking-wide label-text">1º Pagamento</span>
+                        <input type="text" id="paymentDate" placeholder="--/--/----" readonly class="w-full outline-none text-brand font-bold bg-transparent cursor-default text-2xl font-mono tracking-tight">
                     </div>
                 </div>
             </div>
@@ -254,7 +177,7 @@
                 
                 <div class="space-y-2 text-sm text-gray-600 leading-relaxed font-medium">
                     <p>As datas disponíveis para o financiamento <strong class="text-brand">Paymobi</strong> devem seguir rigorosamente o sistema de simulação.</p>
-                    <p>O vencimento ocorrerá exclusivamente no dia <strong>10</strong> ou dia <strong>25</strong>, calculado automaticamente com base na data da compra.</p>
+                    <p>O vencimento ocorrerá exclusivamente no dia <strong>10</strong>, <strong>20</strong> ou dia <strong>30</strong>, calculado automaticamente com base na data da compra.</p>
                     <p>Em casos excepcionais, solicite autorização formal ao gerente ou administrador.</p>
                 </div>
 
@@ -269,152 +192,6 @@
 
     </div>
 
-    <script>
-        const grid = document.getElementById('calendarGrid');
-        const monthLabel = document.getElementById('currentMonthLabel');
-        const purchaseInput = document.getElementById('purchaseDate');
-        const paymentInput = document.getElementById('paymentDate');
-        const boxPurchase = document.getElementById('boxPurchase');
-        const boxPayment = document.getElementById('boxPayment');
-
-        let currentDate = new Date();
-
-        function init() {
-            renderCalendar();
-        }
-
-        // Formatação Data BR
-        function formatDateBR(date) {
-            const d = String(date.getDate()).padStart(2, '0');
-            const m = String(date.getMonth() + 1).padStart(2, '0');
-            const y = date.getFullYear();
-            return `${d}/${m}/${y}`;
-        }
-
-        // Parser Data BR
-        function parseDateBR(dateStr) {
-            if (!dateStr) return null;
-            const [d, m, y] = dateStr.split('/');
-            return new Date(y, m - 1, d);
-        }
-
-        function triggerUpdateAnimation() {
-            // Remove classes to reset animation
-            boxPurchase.classList.remove('result-update');
-            boxPayment.classList.remove('result-update');
-            
-            // Trigger reflow
-            void boxPurchase.offsetWidth; 
-            
-            // Add classes back
-            boxPurchase.classList.add('result-update');
-            boxPayment.classList.add('result-update');
-        }
-
-        function renderCalendar() {
-            const year = currentDate.getFullYear();
-            const month = currentDate.getMonth();
-
-            const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-            monthLabel.textContent = `${monthNames[month]} ${year}`;
-
-            // Fade out grid slightly before rendering new month
-            grid.style.opacity = '0';
-            
-            setTimeout(() => {
-                grid.innerHTML = '';
-                
-                const firstDay = new Date(year, month, 1).getDay();
-                const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-                // Dias vazios
-                for (let i = 0; i < firstDay; i++) {
-                    const empty = document.createElement('div');
-                    empty.className = 'calendar-day empty';
-                    grid.appendChild(empty);
-                }
-
-                // Dias do mês
-                for (let i = 1; i <= daysInMonth; i++) {
-                    const day = document.createElement('div');
-                    day.textContent = i;
-                    day.className = 'calendar-day rounded-xl flex items-center justify-center cursor-pointer font-semibold text-gray-500 hover:bg-brand-light hover:text-brand transition-all';
-                    
-                    // Style animation delay for staggering effect
-                    day.style.animation = `fadeInUp 0.3s ease forwards ${i * 0.01}s`;
-                    day.style.opacity = '0'; // Start hidden for animation
-
-                    // Verifica seleção
-                    if (purchaseInput.value) {
-                        const selDate = parseDateBR(purchaseInput.value);
-                        if (selDate && selDate.getDate() === i && selDate.getMonth() === month && selDate.getFullYear() === year) {
-                            day.classList.add('selected');
-                            // Remove opacity override for selected item to ensure visibility if animation finishes early
-                            day.style.opacity = '1';
-                        }
-                    }
-
-                    day.onclick = () => selectDate(i);
-                    grid.appendChild(day);
-                }
-                
-                grid.style.opacity = '1';
-                grid.style.transition = 'opacity 0.3s ease';
-            }, 150);
-        }
-
-        function selectDate(day) {
-            const selected = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
-            purchaseInput.value = formatDateBR(selected);
-            calculatePayment(selected);
-            renderCalendar(); 
-            triggerUpdateAnimation();
-        }
-
-        function calculatePayment(purchaseDateObj) {
-            if (!purchaseDateObj) return;
-
-            const day = purchaseDateObj.getDate();
-            const month = purchaseDateObj.getMonth();
-            const year = purchaseDateObj.getFullYear();
-
-            let payDay, payMonth, payYear;
-
-            // Regra de Negócio:
-            // 1-4   -> Dia 10 (mesmo mês)
-            // 5-19  -> Dia 25 (mesmo mês)
-            // 20-31 -> Dia 10 (mês seguinte)
-            
-            if (day >= 1 && day <= 4) {
-                payDay = 10;
-                payMonth = month;
-                payYear = year;
-            } else if (day >= 5 && day <= 19) {
-                payDay = 25;
-                payMonth = month;
-                payYear = year;
-            } else {
-                payDay = 10;
-                payMonth = month + 1; // Próximo mês
-                payYear = year;
-                
-                // Ajuste Ano Novo
-                if (payMonth > 11) {
-                    payMonth = 0;
-                    payYear++;
-                }
-            }
-
-            const payment = new Date(payYear, payMonth, payDay);
-            paymentInput.value = formatDateBR(payment);
-        }
-
-        function changeMonth(dir) {
-            currentDate.setMonth(currentDate.getMonth() + dir);
-            renderCalendar();
-        }
-
-        init();
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
